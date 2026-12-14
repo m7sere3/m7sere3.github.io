@@ -1,19 +1,219 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>موقعي الشخصي</title>
-  <style>
-    body { font-family: Tahoma, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; line-height: 1.8; }
-    h1 { color: #2b6cb0; }
-    a { color: #2b6cb0; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmad Alatrash</title>
+<meta name="description" content="Ahmad Alatrash: AI student, footballer and entrepreneur based in Amman, Jordan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pitch:#0e1a2b; --pitch-2:#14243a; --chalk:#eef2f7; --chalk-dim:#aab8ca;
+  --gold:#e0b04a; --line:rgba(238,242,247,.18);
+  --display:"Fraunces",Georgia,serif; --body:"Manrope","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--pitch);color:var(--chalk);font:400 1.05rem/1.75 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:960px;margin-inline:auto;padding-inline:24px}
+
+header{position:sticky;top:0;z-index:5;background:rgba(14,26,43,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{text-decoration:none;font:700 1.15rem var(--display)}
+header nav{display:flex;gap:22px;font-size:.95rem}
+header nav a{text-decoration:none;color:var(--chalk-dim)}
+header nav a:hover{color:var(--chalk)}
+@media(max-width:620px){header nav{display:none}}
+
+.hero{position:relative;padding-block:clamp(56px,10vw,110px);background:radial-gradient(circle at 85% 20%,rgba(224,176,74,.10),transparent 45%),radial-gradient(rgba(238,242,247,.07) 1px,transparent 1px) 0 0/26px 26px}
+.hero .wrap{display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:center}
+.portrait{position:relative;width:280px;aspect-ratio:4/5;border:1px solid var(--line);border-radius:6px;background:var(--pitch-2);display:grid;place-items:center;overflow:hidden}
+.portrait span{font:700 4.5rem var(--display);color:var(--gold)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.portrait{order:-1;width:170px}.portrait span{font-size:3rem}}
+.hello{color:var(--gold);font-weight:500;margin-bottom:6px}
+h1{font:700 clamp(2.8rem,9vw,5.6rem)/1.1 var(--display);letter-spacing:-.02em}
+.tagline{max-width:34em;margin-top:22px;font-size:1.22rem;color:var(--chalk-dim)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-block;padding:10px 24px;border:1px solid var(--chalk);text-decoration:none;border-radius:4px;font-weight:500;transition:background .2s,color .2s}
+.btn.main{background:var(--gold);border-color:var(--gold);color:var(--pitch)}
+.btn:hover{background:var(--chalk);color:var(--pitch);border-color:var(--chalk)}
+
+section{padding-block:76px;border-top:1px solid var(--line)}
+h2{font:700 clamp(1.8rem,4vw,2.4rem)/1.3 var(--display);margin-bottom:30px}
+.about p{max-width:38em;color:var(--chalk-dim)}
+.about p+p{margin-top:14px}
+
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border:1px solid var(--line)}
+.role{padding:30px 26px;background:var(--pitch-2)}
+.role+.role{border-inline-start:1px solid var(--line)}
+@media(max-width:700px){.role+.role{border-inline-start:0;border-top:1px solid var(--line)}}
+.role h3{font:700 1.45rem var(--display);color:var(--gold);margin-bottom:8px}
+.role p{color:var(--chalk-dim);font-size:1rem;line-height:1.8}
+
+.list{border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.item h3{font:700 1.3rem var(--display)}
+.item p{grid-column:1;color:var(--chalk-dim);font-size:1rem;max-width:36em}
+.item .tag{grid-column:2;grid-row:1;align-self:center;font-size:.85rem;color:var(--gold);border:1px solid rgba(224,176,74,.5);border-radius:99px;padding:0 12px}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:34px}
+.skills h3{font:700 1.15rem var(--display);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);padding:2px 14px;border-radius:99px;font-size:.95rem;color:var(--chalk-dim)}
+
+.contact p{color:var(--chalk-dim);max-width:34em;margin-bottom:26px}
+.mail{margin:26px 0 0;color:var(--chalk-dim);font-size:.98rem}
+.mail strong{color:var(--chalk);font-weight:500;user-select:all}
+#copy{margin-inline-start:10px;background:none;border:1px solid var(--line);color:var(--chalk);padding:2px 14px;border-radius:99px;font:inherit;font-size:.88rem;cursor:pointer}
+#copy:hover{border-color:var(--gold);color:var(--gold)}
+footer{padding-block:34px;border-top:1px solid var(--line);color:var(--chalk-dim);font-size:.9rem}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <h1>مرحباً، أنا [اسمك]</h1>
-  <p>مطوّر / مصمم / طالب من عمّان. أحب التعلّم وبناء المشاريع.</p>
-  <h2>تواصل معي</h2>
-  <p><a href="mailto:you@example.com">البريد الإلكتروني</a> · <a href="https://github.com/username">GitHub</a></p>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">Ahmad Alatrash</a>
+    <nav aria-label="Main">
+      <a href="#about" >About</a>
+      <a href="#roles" >What I do</a>
+      <a href="#projects" >Projects</a>
+      <a href="#skills" >Skills</a>
+      <a href="#contact" >Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+    <p class="hello" >Hi, I’m</p>
+    <h1 >Ahmad Alatrash</h1>
+    <p class="tagline" >I study artificial intelligence, play football, and build businesses. I’m based in Amman, Jordan.</p>
+    <div class="cta">
+      <a class="btn main" href="#projects" >See my work</a>
+      <a class="btn" href="#contact" >Get in touch</a>
+    </div>
+    </div>
+    <div class="portrait"><span aria-hidden="true">AA</span><img src="photo.jpg" alt="Ahmad Alatrash" onerror="this.remove()"></div>
+  </div>
+</div>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <h2 >About me</h2>
+    <p >I’m an AI student who likes turning ideas into working products. What I learn in class, I try to use in real projects and real business problems.</p>
+    <p >Football taught me discipline, teamwork and how to stay calm under pressure. I bring the same habits to my studies and my work.</p>
+  </div>
+</section>
+
+<section id="roles">
+  <div class="wrap">
+    <h2 >Three things I do</h2>
+    <div class="roles">
+      <div class="role">
+        <h3 >Artificial intelligence</h3>
+        <p >Machine learning, data analysis and smart tools that save people time.</p>
+      </div>
+      <div class="role">
+        <h3 >Football</h3>
+        <p >Playing, training and studying the game, including how data can improve performance.</p>
+      </div>
+      <div class="role">
+        <h3 >Business</h3>
+        <p >Starting ventures, managing money and people, and finding opportunities others miss.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2 >Projects</h2>
+    <div class="list">
+      <div class="item">
+        <h3 >Football match analyzer</h3>
+        <span class="tag" >AI</span>
+        <p >A tool that reads match data and shows passing patterns, player workload and key moments.</p>
+      </div>
+      <div class="item">
+        <h3 >Business assistant</h3>
+        <span class="tag" >AI + Business</span>
+        <p >A chatbot that answers customer questions and helps small shops track sales.</p>
+      </div>
+      <div class="item">
+        <h3 >Your own startup</h3>
+        <span class="tag" >Business</span>
+        <p >Describe your company here: what it sells, who it serves and what you have achieved so far.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 >Skills</h2>
+    <div class="skills">
+      <div>
+        <h3 >Technical</h3>
+        <div class="chips"><span>Python</span><span>Machine Learning</span><span>Data Analysis</span><span>SQL</span><span>Git</span></div>
+      </div>
+      <div>
+        <h3 >Business</h3>
+        <div class="chips">
+          <span >Leadership</span><span >Negotiation</span><span >Marketing</span><span >Finance basics</span>
+        </div>
+      </div>
+      <div>
+        <h3 >Football</h3>
+        <div class="chips">
+          <span >Teamwork</span><span >Discipline</span><span >Match analysis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2 >Let’s talk</h2>
+    <p >Have an idea, a project or a match to play? Send me a message.</p>
+    <div class="cta">
+      <a class="btn main" href="mailto:202112620@std-zuj.edu.jo" >Email me</a>
+      <a class="btn" href="https://github.com/m7sere3" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/ahmed-alatrash-1a0796448/" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="mail">My email: <strong id="addr">202112620@std-zuj.edu.jo</strong>
+      <button id="copy" type="button">Copy</button></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span >© 2026 Ahmad Alatrash. Amman, Jordan.</span></div>
+</footer>
+<script>
+(function(){
+  var b=document.getElementById('copy'),t=document.getElementById('addr').textContent;
+  b.addEventListener('click',function(){
+    function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1800);}
+    function fallback(){
+      var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
+      try{document.execCommand('copy');done();}catch(e){}
+      document.body.removeChild(a);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback);}
+    else{fallback();}
+  });
+})();
+</script>
 </body>
 </html>
